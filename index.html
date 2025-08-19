@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Korter.hu - Forgó 3D Skin</title>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+body {
+  background: linear-gradient(120deg, #000, #111);
+  color: #0ef0e0;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+.container {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+  max-width: 1400px;
+  padding: 30px;
+}
+.info {
+  max-width: 700px;
+  padding: 35px 40px;
+  border: 3px solid rgb(15,176,224);
+  border-radius: 25px;
+  background: rgba(0,0,0,0.65);
+  box-shadow: 0 0 50px rgb(15,176,224);
+  position: relative;
+  z-index: 1;
+  transition: 0.3s ease-in-out;
+}
+.info:hover { box-shadow: 0 0 70px rgb(15,176,224); transform: translateY(-5px); }
+.info h1 {
+  font-size: 3em;
+  margin-bottom: 15px;
+  color: rgb(15, 176, 224);
+  text-shadow: 0 0 25px rgb(15,176,224);
+  position: relative;
+}
+.info h1::after { content: " ✦"; animation: pulse 2s infinite; }
+@keyframes pulse { 0%{opacity:0.2;} 50%{opacity:1;} 100%{opacity:0.2;} }
+.info .email, .info .role { margin: 5px 0; font-size: 1.2em; opacity: 0.95; color: #0ef0e0; }
+.info p { line-height: 1.8; margin: 15px 0; font-size: 1.1em; color: #0ef0e0; }
+.info p b { color: #0ef0e0; }
+.info p em { font-style: italic; color: #0ef0e0; }
+.info p a { color: #0ef0e0; text-decoration: underline; transition: 0.3s; }
+.info p a:hover { color: #0ff; text-shadow: 0 0 10px #0ff; }
+.links { margin-top: 30px; display: flex; flex-direction: column; gap: 20px; }
+.links a { display: flex; align-items: center; gap: 12px; font-size: 18px; text-decoration: none; padding: 12px 20px; border-radius: 15px; font-weight: bold; transition: 0.3s; color:#0ef0e0; }
+.links i { font-size: 28px; }
+.links a.youtube { background-color: #FF0000; border: 2px solid #cc0000; }
+.links a.youtube:hover { background-color: #cc0000; transform: scale(1.05); }
+.links a.discord { background-color: #7289DA; border: 2px solid #5b6eae; }
+.links a.discord:hover { background-color: #5b6eae; transform: scale(1.05); }
+@keyframes spin { 0%{transform:rotate(0deg);} 100%{transform:rotate(360deg);} }
+.links a i { animation: spin 4s linear infinite; }
+body::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background: radial-gradient(circle, rgba(15,176,224,0.05), transparent); z-index:-1; }
+.info::before { content:""; position:absolute; width:100%; height:100%; top:0; left:0; border-radius:25px; background: linear-gradient(45deg, rgba(0,255,255,0.05), transparent); pointer-events:none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="info">
+    <h1>Korter</h1>
+    <p class="email">📩 Inkább írj DC-n</p>
+    <p class="role">14 éves 🎥 YouTuber</p>
+    <p>Leginkább <b>Minecrafttal</b> foglalkozom. videókat és shortokat rakok ki. Minecrafton belül inkább kihívások, túlélők, SMP-k 🪓</p>
+    <p>A karrierem eleinte TikTokon folt, de rájöttem hogy YouTube-on jobb
+    <div class="links">
+      <a class="youtube" href="https://youtube.com/@Korter-98" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+      <a class="discord" href="https://discord.gg/m2a4D65tfH" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Dinamikus háttér
+const colors = ['#0ef0e0','#0ff','#02a7c4','#0fbcf9','#15b0e0'];
+let i=0;
+setInterval(()=>{
+  document.body.style.background = `linear-gradient(120deg, ${colors[i%colors.length]}, #000)`;
+  i++;
+},7000);
+
+// H1 animáció
+const h1 = document.querySelector('h1');
+setInterval(()=>{h1.style.textShadow = `0 0 ${Math.random()*25}px rgb(15,176,224)`;},500);
+
+// Link hover animáció
+document.querySelectorAll('.links a').forEach(a=>{
+  a.addEventListener('mouseenter',()=>{a.style.transform='scale(1.08)';});
+  a.addEventListener('mouseleave',()=>{a.style.transform='scale(1)';});
+});
+</script>
+</body>
+</html>
